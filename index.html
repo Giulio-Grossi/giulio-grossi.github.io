@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Giulio Grossi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Giulio Grossi, statistician at the University of Florence. Causal inference across space.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#0a2730);--ink:light-dark(#212c16,#fbf3df);--mut:light-dark(#575f4b,#a9c2c4);--line:light-dark(#212c1633,#fbf3df33);
+--sea:light-dark(#d3e2a8,#0f4c5c);--wave:light-dark(#94ad5c,#4a8896);--rhumb:light-dark(#a6385266,#f4b6a066);
+--l0:light-dark(#eba3ab,#e08a78);--l1:light-dark(#f4d67c,#ecc873);--l2:light-dark(#a9cdeb,#8fb89a);--l3:light-dark(#efac74,#d9a05f);
+--hero:var(--sea);--teach:light-dark(#f3c3c6,#ecc873);--hot:light-dark(#a63852,#ff9a7d);--dot:light-dark(#a63852,#fff);--on:light-dark(#212c16,#c8432c);--fire:#c72c14;
+--f:"Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+h1,h2{font:700 clamp(32px,4.2vw,48px)/1.06 var(--f);letter-spacing:-.022em;text-wrap:balance}h1{font-size:clamp(52px,8.4vw,116px);line-height:.92;letter-spacing:-.035em}
+h3{font:600 20px/1.28 var(--f);letter-spacing:-.008em;text-wrap:balance}
+p{max-width:64ch}.mut{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink);display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,12px);scrollbar-width:none}
+nav a{flex:none;padding:12px 10px;text-decoration:none;font-weight:500;font-size:16px}nav a:first-child{font-weight:700;margin-right:auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+/* hero */
+#home{background:var(--hero);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(720px,calc(100vh - 50px))}
+#home .who{display:grid;gap:24px;align-content:center;padding:48px 24px 48px max(5vw,16px)}
+#home .who p{font-size:22px;line-height:1.4;max-width:34ch}
+#home img{width:100%;height:100%;max-height:820px;object-fit:cover;object-position:60% 30%;display:block}
+.act{display:flex;flex-wrap:wrap;gap:12px}.act .btn{margin:0}.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.atlas{display:grid;grid-template-columns:minmax(270px,4fr) minmax(0,7fr);align-items:center;gap:16px}.atlas .side{display:grid;gap:20px}
+#map{display:block;width:100%;max-height:calc(100vh - 90px);max-height:calc(100svh - 90px);aspect-ratio:1;overflow:visible}
+#home .hint{font-size:17px}
+#card{border-top:1px solid var(--ink);padding-top:12px;min-height:168px;max-width:380px}#card b{font:700 22px/1.25 var(--f);display:block}
+#card li{margin-top:6px;line-height:1.3}
+.city{cursor:pointer}.city circle.d{fill:var(--dot);stroke:light-dark(#fff,#0f4c5c);stroke-width:1.6}.city circle.h{fill:transparent}
+.city.on circle.d{fill:var(--on);stroke:#fff}.city:focus{outline:none}.city:focus-visible circle.d{stroke:var(--ink);stroke-width:4}
+#map text{font:italic 500 13px var(--f);fill:var(--ink);paint-order:stroke;stroke:light-dark(transparent,#0f4c5c);stroke-width:4px;stroke-linejoin:round}#map .nm{font-style:normal;font-weight:700;font-size:16px;paint-order:stroke;stroke:light-dark(#fff,#0f4c5c);stroke-width:4px;stroke-linejoin:round}
+#map .rg{fill:none;stroke:var(--ink);stroke-width:.7;stroke-dasharray:2 4}
+/* projects */
+.did{margin-top:10px;max-width:64ch}.did li{padding:10px 0;border-top:1px solid var(--line)}
+.figs svg{display:block;width:100%;margin-bottom:18px}
+.poster{color:#fff;position:relative;overflow:hidden;min-height:540px;display:grid;align-items:end}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}.poster .in{position:relative;width:100%}
+#sparkling .in{z-index:1}.poster h2{font-size:clamp(66px,17.5vw,250px);font-weight:800;font-stretch:62%;line-height:.82;letter-spacing:-.02em;margin-left:-.03em}.poster p{font-size:21px;font-weight:500;margin-top:24px}
+#sparkling{min-height:640px;align-items:center}#sparkling h2{font-size:clamp(66px,11.6vw,176px)}#sparkling p{max-width:30ch}
+#sparkling #tree{inset:auto max(1vw,calc(50% - 660px)) 26px auto;width:min(50vw,650px);height:auto;aspect-ratio:620/600}#sparkling #hill{inset:auto 0 0 0;height:86px}#hill path{fill:#e2bd62}
+#scorch{background:var(--fire)}#sparkling{background:#f4dfa0;color:#1b2136}.cols.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.blue>div{border-color:light-dark(#1c3f94,#8fb0ff)!important}
+.duo>div{border-top:3px solid var(--hot);padding-top:16px}
+/* lists */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}button{font:500 16px var(--f);color:inherit;cursor:pointer}
+.chips button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--ink);border-radius:0}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#papers li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+#papers .y{font:700 20px/1.28 var(--f)}#papers h3{max-width:46ch}
+#talks{background:var(--sea)}#tl{columns:3 300px;column-gap:44px;margin-top:48px}
+#tl section{margin-bottom:26px}#tl h3{font:700 30px/1 var(--f);break-after:avoid;margin-bottom:6px}
+#tl li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);line-height:1.32}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;padding:12px 0;border-top:1px solid var(--line);align-items:center;line-height:1.3}
+.track{position:relative;height:18px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.track i{position:absolute;inset-block:0;background:var(--l1)}.track i.now{background:var(--hot)}
+.yrs{position:relative;height:22px;font-size:15px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);margin-top:44px}.cols h3{margin-bottom:8px}.cols li{padding:7px 0;border-top:1px solid var(--line);line-height:1.35}
+.btn{display:inline-block;margin-top:22px;padding:12px 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}.btn:hover{background:var(--hot);color:var(--bg)}
+#teaching{background:var(--teach)}#teaching,.figs svg{--ink:light-dark(#212c16,#0e2a33);--hot:light-dark(#a63852,#b8402c);color:var(--ink)}.figs #spill{--hot:light-dark(#a63852,#ff9a7d)}
+#contact{background:light-dark(#212c16,#0f4c5c);color:#fbf3df}#contact ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:36px}
+#contact li{border-top:1px solid #fbf3df66;padding-top:12px}#contact b{display:block;font-weight:400;color:#d5dfc0}#contact a{display:inline-block;padding:6px 0;font-weight:600;font-size:20px}#contact a:hover{color:var(--l1)}
+#about img{width:100%;display:block;object-fit:cover}
+.ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:40px}.ph img{height:100%}
+.ph :nth-child(1){grid-column:span 6;aspect-ratio:1211/513}.ph :nth-child(n+2){grid-column:span 2;aspect-ratio:3/2}.ph .t{grid-row:span 2;aspect-ratio:auto;object-position:50% 8%}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px);border-top:1px solid var(--line)}
+@media(max-width:820px){.two,.atlas,#home{grid-template-columns:minmax(0,1fr)}#home img{aspect-ratio:4/5;max-height:none}#home .who{padding:36px 16px}.duo{margin-top:32px}#card{min-height:150px}.cols,.cols.duo{grid-template-columns:minmax(0,1fr)}
+#papers li{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.ph :nth-child(n+2){grid-column:span 3}.ph .t{grid-row:auto;aspect-ratio:3/2}.ph :last-child{grid-column:span 6}.poster{min-height:420px}#sparkling{min-height:0;padding-top:calc(min(100vw,460px) + 24px);background:linear-gradient(#f4dfa0 min(100vw,460px),#e2bd62 0)}#sparkling #tree{inset:8px auto auto 50%;width:min(100vw,460px);transform:translateX(-52%)}#sparkling #hill{top:calc(min(100vw,460px) - 38px);bottom:auto;height:40px}}
+@media(max-width:820px){.city circle.d{transform:scale(1.9)}#map text{font-size:27px}#map .nm{font-size:40px;stroke-width:9px;transform:translateY(-10px)}#map .near{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* climate tree */
+#sparkling .in{pointer-events:none}#sparkling .in>*{pointer-events:auto;width:fit-content}#sparkling #clim{width:min(100%,430px)}
+#tree .s{fill:var(--c);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,1.6,.5,1),fill .45s}
+#tree .s.out{fill:#fffaf0;transform:scale(.42)}#tree .s.sel{stroke:#1b2136;stroke-width:2.2;transform:scale(1.25)}
+#clim{width:min(100%,430px);margin-top:36px;display:grid;gap:12px}
+#clim .now{display:flex;align-items:baseline;gap:18px;font-weight:700;font-variant-numeric:tabular-nums}#ry{font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.03em}#rt{font-size:26px}
+#clim .go{display:flex;align-items:center;gap:14px}#play{min-height:44px;min-width:92px;background:#1b2136;color:#fff;border:0}#play:hover{background:#c72c14}
+#year{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:var(--stripes) center/100% 26px no-repeat;cursor:pointer}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:42px;background:#1b2136;border:2px solid #fff}#year::-moz-range-thumb{width:8px;height:38px;background:#1b2136;border:2px solid #fff;border-radius:0}
+#clim small{font-size:15px;line-height:1.4}#ramp{display:block;height:8px}.lg{display:flex;justify-content:space-between;font-size:15px}
+#sparkling{min-height:min(760px,calc(100vh - 50px))}
+@media(max-width:820px){#sparkling{min-height:0}#sparkling #clim{margin-top:22px;width:100%}#sparkling p{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){#tree .s{transition:none}}
+</style></head><body>
+<nav aria-label="Sections"><a href="#home">Giulio Grossi</a><a href="#research">Research</a><a href="#sparkling">SPARKLING</a><a href="#scorch">SCORCH</a><a href="#papers-s">Papers</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+<main>
+<header id="home">
+ <div class="who"><h1>Giulio Grossi</h1>
+  <p>Postdoctoral researcher in Statistics at the University of Florence. I study how the effects of policies and climate events spread across space.</p>
+  <div class="act"><a class="btn" href="cv/giulio-grossi-cv.pdf">Download CV</a><a class="btn alt" href="mailto:giulio.grossi@unifi.it">giulio.grossi@unifi.it</a></div></div>
+ <img src="img/portrait.jpg" alt="Giulio Grossi">
+</header>
+
+<section class="band" id="research"><div class="in">
+ <div class="two"><h2>I work mainly on causal inference</h2><div><p>I develop synthetic control methods for panel data whose units are places, such as streets, counties and municipalities. In this setting, the treatment may spill over onto the neighbours, and nearby units share shocks that we do not observe. I study how these two problems bias the estimated effect, and I propose estimators that use the location of the units to reduce the bias.</p>
+ <p style="margin-top:20px">So far, alone or with my coauthors, I have estimated the effects of:</p>
+ <ul class="did"><li>The first line of the Florence tramway on the shops of the street where it was built and of the surrounding streets (<a href="https://doi.org/10.1093/jrsssa/qnae032">JRSS-A 2025</a>, <a href="https://doi.org/10.1093/jrsssa/qnag096">2026</a>)</li>
+ <li>Heatwaves on heat-related hospitalisations among 13.8 million Medicare beneficiaries in the Northeastern US, from 2000 to 2019 (<a href="https://arxiv.org/abs/2511.11433">arXiv</a>)</li>
+ <li>The Covid-19 vaccination lotteries, introduced by Ohio and then by 18 other US states, on vaccinations at the county, state and supra-state level (<a href="https://doi.org/10.1007/s10260-023-00709-x">SMA 2023</a>)</li></ul></div></div>
+ <div class="cols figs">
+  <div><svg viewBox="0 0 360 200" role="img" aria-label="Observed outcome and its counterfactual after an intervention"><rect width="360" height="200" fill="var(--l1)"/><path d="M200 128C250 92 290 60 344 38V104C290 112 250 116 200 128Z" fill="var(--hot)" fill-opacity=".28"/><path d="M200 18V184" stroke="var(--ink)" stroke-dasharray="3 5"/><path d="M200 128C250 116 290 112 344 104" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 6"/><path d="M16 166C60 158 84 170 120 148S170 142 200 128C250 92 290 60 344 38" fill="none" stroke="var(--hot)" stroke-width="5"/></svg>
+   <h3>Synthetic control and panel data</h3><p>The counterfactual of a treated unit is imputed with a weighted average of control units. When the units are places, different sets of weights may fit the past equally well but select donors in different locations. I derive a bound for the error of the synthetic control, with a residual, a spatial and a spillover term, and propose <span style="white-space:nowrap">2S-Synth</span>, which uses the location of the donors to reduce it (<a href="https://arxiv.org/abs/2612.32471">arXiv</a>).</p></div>
+  <div><svg id="spill" viewBox="0 0 360 200" role="img" aria-label="An effect that fades with distance from the treated place"></svg>
+   <h3>Interference and spillovers</h3><p>Under partial interference, we define the direct effect of the tramway on the treated street and its spillover effect on the other streets of the neighbourhood. We also define the “unrealized” spillover, the effect on the treated street if the line had been built in a street nearby. We estimate them on retail density with the synthetic control method (<a href="https://doi.org/10.1093/jrsssa/qnae032">JRSS-A</a>).</p></div>
+  <div><svg id="post" viewBox="0 0 360 200" role="img" aria-label="Posterior distributions of a causal effect"></svg>
+   <h3>Bayesian methods</h3><p>In Spatial Vertical Regression, a Gaussian process keeps the imputed outcomes coherent at different distances from the tram stops (<a href="https://doi.org/10.1093/jrsssa/qnag096">JRSS-A</a>). In our spatially augmented synthetic control, the prior penalises distant donors (<a href="https://doi.org/10.1007/978-3-031-95995-0_64">Springer</a>). We also extend principal stratification to longitudinal data truncated by death, to evaluate a Tuscan programme for new firms (<a href="https://doi.org/10.1016/j.ecosta.2025.01.003">EcoSta</a>).</p></div>
+ </div></div></section>
+
+<section class="band poster" id="sparkling"><svg id="tree" viewBox="0 0 620 600" role="img" aria-label="A tree whose crown is made of stars. Each star takes the colour of one year from 1880 to 2025, blue when colder and red when warmer than the 1951 to 1980 average."></svg>
+ <svg id="hill" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C300 6 520 58 800 34S1100 10 1200 26V100H0Z"/></svg>
+ <div class="in"><h2>SPARKLING</h2><p>SPAtial and tempoRal Knowledge for causal Learning IN Global climate change awareness</p>
+ <div id="clim"><div class="now"><span id="ry"></span><span id="rt"></span></div>
+  <div class="go"><button type="button" id="play">Play</button><input type="range" id="year" step="1" aria-label="Year"></div>
+  <div><i id="ramp"></i><div class="lg"><span>−0.5 °C</span><span>0</span><span>+1.3 °C</span></div></div>
+  <small>Each star takes the colour of one year, from 1880 on the left to 2025 on the right. The colour is the global mean temperature, compared with the 1951–1980 average. Data: <a href="https://data.giss.nasa.gov/gistemp/">NASA&nbsp;GISTEMP&nbsp;v4</a>.</small></div></div></section>
+<section class="band"><div class="in">
+ <div class="two"><h2>Natural disasters and climate change awareness</h2><div><p>In this project we studied whether natural disasters change the way people think about climate change, and why populations less affected by them often show greater concern. To answer, we developed spatio-temporal methods for causal inference.</p>
+ <p style="margin-top:14px">I was the principal investigator, from December 2024 to June 2026. Funded by the University of Florence, UNIFI4FUTURE, grant B17G24000250006. In 2026 the proposal received the Seal of Excellence of the European Commission (MSCA).</p></div></div>
+ <div class="cols duo blue"><div><h3>Climate-Risk Salience and Public Support for Mitigation: Causal Evidence from the German heatwaves</h3><p>Work in progress with Lea Cozzucoli (University of Trieste). We combine high-resolution temperature data with the ARIADNE survey to estimate how the heatwaves of 2018, 2019 and 2020 changed support for environmental policies, with a Bayesian latent-factor model that accounts for spatial spillovers.</p></div>
+ <div><h3>Smoking Heat Gun: estimating the effect of heatwaves on gun violence through a distance augmented synthetic control method</h3><p>With Leo Vanciu (Harvard College), Veronica Ballerini (Harvard School of Public Health) and Falco J. Bargagli Stoffi (UCLA). A Bayesian synthetic control that penalises distant control units, applied to heatwaves and gun violence in the United States.</p></div></div>
+</div></section>
+
+<section class="band poster" id="scorch"><svg id="iso" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div class="in"><h2>SCORCH</h2><p>Spatio-Causal Observation of Rising Crime and Heat</p></div></section>
+<section class="band" id="scorch-more"><div class="in">
+ <div class="two"><h2>The causal effect of extreme heat on violent crime</h2><div><p>Heatwaves are becoming longer and more frequent, and many studies find that violent crime rises with temperature. Most of that evidence is correlational and comes from a handful of rich countries.</p><p style="margin-top:14px">SCORCH is my research project on the causal side of the question. It brings spatio-temporal causal inference to the study of heat and crime, and compares high-income countries with low- and middle-income ones, where exposure is highest and research is scarcest.</p></div></div>
+ <div class="cols duo"><div><h3>The heat and the city</h3><p>How the urban environment changes the link between heat and violence: heat islands that amplify it, inequality between neighbourhoods, and trees, parks and cooling that may soften it.</p></div>
+ <div><h3>Lethal and intimate violence</h3><p>How extreme heat, including nights that never cool down, affects firearm violence and intimate partner violence, the forms of aggression most tied to impulse.</p></div></div>
+</div></section>
+
+<section class="band" id="papers-s"><div class="in"><h2>Papers</h2><div class="chips" id="chips"></div><ul id="papers"></ul></div></section>
+
+<section class="band" id="talks"><div class="in"><div class="atlas"><div class="side"><h2>Talks</h2><p>Distances on this map start from Florence. Choose a dot to see the talks I gave there.</p><div id="card" aria-live="polite"></div></div>
+ <svg id="map" viewBox="-512 -512 1024 1024" role="group" aria-label="Map centred on Florence showing the cities where Giulio Grossi has given talks"></svg></div><div id="tl"></div></div></section>
+
+<section class="band" id="teaching"><div class="in"><h2>Teaching</h2><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:28px">
+ <div><h3>Policy evaluation methods</h3><p>University of Florence, Master level, since 2023–24. Potential outcomes, assignment mechanism, observational studies, propensity score matching, panel data.</p></div>
+ <div><h3>Stata and regression</h3><p>University of Florence, Master level, since 2021. Linear and multiple regression, binary outcomes, hierarchical models, policy evaluation.</p></div>
+ <div><h3>Causal inference</h3><p>University of Florence. Introduction to causal inference (Master II level) and causal inference for social research (Ph.D.).</p></div>
+ <div><h3>Descriptive statistics and probability</h3><p>University of Florence, fall 2021. Istituto Lorenzo de’ Medici, spring 2023.</p></div>
+ <div><h3>Statistical inference</h3><p>University of Florence, spring 2021. Estimation, intervals, hypothesis testing and a first look at Bayesian inference.</p></div></div></div></section>
+
+<section class="band" id="cv"><div class="in"><h2>Curriculum</h2><div id="career" style="margin-top:28px"></div>
+ <a class="btn" href="cv/giulio-grossi-cv.pdf">Full CV, PDF (December 2026)</a>
+ <div class="cols"><div><h3>Grants and awards</h3><ul><li>Seal of Excellence, European Commission (MSCA), for SPARKLING, 2026</li><li>SPARKLING grant, University of Florence, €78,000</li><li>Best Ph.D. thesis in policy evaluation, Associazione Italiana di Valutazione, 2024</li><li>ISBA travel grant, 2024</li><li>Best young transport economist, SIET, 2020</li><li>Captain, Econometric Games, University of Amsterdam, 2021–22</li></ul></div>
+ <div><h3>Community</h3><ul><li>Programme committee, CIBB 2026</li><li>Coordinator of the Causal Inference Group, University of Florence</li><li>Local committees: ICSDS 2022, EuroCIM 2021, StaTalk 2024, Causal Inference Symposium 2024</li><li>Referee for JRSS-A, Scienze Regionali, Biometrical Journal, Empirical Economics and others</li><li>Member of IMS, IBS, ISBA, j-ISBA, SIS, y-SIS, ASA and the Florence Center for Data Science</li></ul></div>
+ <div><h3>Collaborations</h3><ul><li><a href="http://www.irpet.it/">IRPET, Regional Institute for Economic Planning of Tuscany</a></li><li><a href="https://www.disei.unifi.it/">DISEI, University of Florence</a></li><li><a href="https://hsph.harvard.edu/research/air-pollution-health/">NSAPH, Harvard Biostatistics</a></li></ul></div></div>
+</div></section>
+
+<section class="band" id="contact"><div class="in"><h2>Contact</h2><ul><li><b>Email</b><a href="mailto:giulio.grossi@unifi.it">giulio.grossi@unifi.it</a></li><li><b>Publications</b><a href="https://scholar.google.com/citations?user=0cMVzPcAAAAJ">Google Scholar</a></li><li><b>Code</b><a href="https://github.com/Giulio-Grossi">GitHub</a></li><li><b>Profile</b><a href="https://www.linkedin.com/in/giuliogrossi30/">LinkedIn</a></li></ul></div></section>
+
+<section class="band" id="about"><div class="in"><div class="two"><h2>About</h2>
+ <div style="display:grid;gap:14px"><p>I took my Ph.D. in Statistics in Florence with Alessandra Mattei, working on panel data methods for causal inference. Before that I was a research fellow at IRPET in Florence and a fellow in Faro, Portugal.</p>
+ <p>Outside work I am passionate about photography, travel, cartography and ancient maps. I promote contemporary art in my city, Prato, through the APARTE foundation. I dance boogie and swing, play futsal, and follow Fiorentina, F1 and sometimes cycling.</p></div></div>
+ <div class="ph"><img src="img/cliffs.jpg" alt="Sea cliffs with a path above the ocean"><img class="t" src="img/macaque.jpg" alt="Young macaque resting on a branch"><img src="img/castle.jpg" alt="Castle on a rocky shore at sunset"><img src="img/rose.jpg" alt="Yellow rose with a fortress in the background"><img src="img/lagoon.jpg" alt="Boats at sunset"><img src="img/camera.jpg" alt="Giulio photographing a reflection"></div>
+</div></section>
+</main>
+<footer><span>Giulio Grossi, University of Florence</span><a href="#home">Back to top</a></footer>
+<script src="map-data.js"></script><script src="content.js"></script><script src="tree.js"></script><script src="site.js"></script>
+</body></html>
